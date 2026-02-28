@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  /* Color system */
+  --bg: #0f1115;
+  --bg-2: #161a20;
+  --text: #f5f7fa;
+  --text-2: #a0a7b4;
+  --border: #22262d;
+  --accent: #c6a75e;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+::selection {
+  background: rgba(198, 167, 94, 0.22);
+}
+
+/* Layout primitives */
+.container-x {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.section-pad {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+@media (max-width: 1024px) {
+  .section-pad {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-pad {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+/* UI language */
+.surface {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.border-subtle {
+  border-color: var(--border);
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Typography helpers */
+.h-tight {
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.p-relaxed {
+  line-height: 1.6;
+}
