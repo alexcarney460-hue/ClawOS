@@ -52,26 +52,28 @@ export default function Page() {
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <div className="text-xs font-semibold tracking-[0.16em] uppercase text-muted">CLAWos</div>
-              <h1 className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-semibold h-tight">
-                The operating system for human-scale AI infrastructure.
-              </h1>
+              <h1 className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-semibold h-tight">Operate OpenClaw like infrastructure.</h1>
               <p className="mt-6 text-[1.05rem] sm:text-[1.125rem] text-muted p-relaxed">
-                CLAWos transforms OpenClaw into production-grade infrastructure — with guardrails, cost control, and upgradeable intelligence.
+                CLAWos adds the operating model OpenClaw needs for real ops — so runs are repeatable, behavior is understandable, and expansion doesn’t corrupt the core.
               </p>
-              <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
-                Built for operators who need control, not chatbots.
-              </p>
+              <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">Built for operators who need control, not chatbots.</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button variant="primary" size="lg" href="/download">
-                  Install CLAWos (Free)
+                <Button variant="primary" size="lg" href="/upgrade">
+                  Run CLAWos in Pro
                 </Button>
-                <Button variant="secondary" size="lg" href="#pro-toolkit">
-                  View Pro Toolkit
+                <Button variant="secondary" size="lg" href="/download">
+                  Start Free
                 </Button>
               </div>
 
-              <div className="mt-3 text-sm text-muted">Free tier available. Upgrade when ready.</div>
+              <div className="mt-6 text-sm text-muted">
+                <div className="flex flex-col gap-1">
+                  <div>1) Connect OpenClaw</div>
+                  <div>2) Choose an operating mode</div>
+                  <div>3) Run your first controlled workflow</div>
+                </div>
+              </div>
             </div>
 
             <UiBlock />
@@ -126,7 +128,7 @@ export default function Page() {
       <Section title="Pro Toolkit — $49/month" eyebrow="Pro">
         <div className="grid gap-10">
           <p className="text-[0.975rem] sm:text-[1rem] text-muted p-relaxed max-w-[72ch]">
-            Pro is where CLAWos becomes infrastructure. Stability, cost control, and upgradeable intelligence — designed for serious operators.
+            Free lets you understand CLAWos. Pro is where you run it. It’s the tier designed for operators who need durability, control, and a clean operating model — not a pile of features.
           </p>
 
           <div className="grid gap-4 lg:grid-cols-3">
@@ -197,9 +199,7 @@ export default function Page() {
             <p className="text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
               CLAWos includes a core toolkit. Advanced skills are installable as modules. Powered by SkynetX.
             </p>
-            <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
-              Skills are installable intelligence modules delivered through SkynetX.
-            </p>
+            <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">Skills are installable intelligence modules delivered through SkynetX.</p>
             <div className="mt-6">
               <Button variant="secondary" size="lg" href="/skills">
                 Explore Skills Marketplace
@@ -228,7 +228,7 @@ export default function Page() {
       {/* PRICING */}
       <Section title="Pricing" className="scroll-mt-24">
         <div className="mb-6 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
-          Start free. Upgrade when you need operational leverage.
+          Pricing is simple on purpose. Free exists to evaluate CLAWos and adopt it gradually. Pro ($49/mo) is for running CLAWos as infrastructure — where control, standards, and durability matter more than novelty.
         </div>
 
         <div id="pricing" className="grid gap-4 lg:grid-cols-4">
