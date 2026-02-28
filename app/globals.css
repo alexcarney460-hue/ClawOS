@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  /* Color system */
-  --bg: #0f1115;
-  --bg-2: #161a20;
-  --text: #f5f7fa;
-  --text-2: #a0a7b4;
-  --border: #22262d;
-  --accent: #c6a75e;
+  /* Color system (Light) */
+  --bg: #f7f8fa;
+  --bg-2: #ffffff;
+  --text: #0b0d12;
+  --text-2: #4b5563;
+  --border: #e5e7eb;
+  --border-2: #d1d5db;
+  --accent: #b99239;
 
   /* Typography */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji",
     "Segoe UI Emoji";
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -35,18 +36,51 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Subtle texture + depth (Direction A: no gradients, no noise spam) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0) 44%),
+    radial-gradient(1200px 600px at 25% 0%, rgba(185, 146, 57, 0.08), transparent 60%),
+    radial-gradient(1200px 600px at 85% 0%, rgba(0, 0, 0, 0.06), transparent 60%);
+  mix-blend-mode: multiply;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
 a {
   color: inherit;
   text-underline-offset: 4px;
 }
 
 ::selection {
-  background: rgba(198, 167, 94, 0.22);
+  background: rgba(185, 146, 57, 0.22);
 }
 
 /* Layout primitives */
 .container-x {
-  max-width: 1200px;
+  max-width: 1800px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
@@ -74,9 +108,17 @@ a {
 
 /* UI language */
 .surface {
-  background: var(--bg-2);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--border);
   border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.surface-raised {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-2);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
 }
 
 .border-subtle {
@@ -84,7 +126,13 @@ a {
 }
 
 .shadow-soft {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 60px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-lift {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 24px 90px rgba(0, 0, 0, 0.18);
 }
 
 /* Typography helpers */
