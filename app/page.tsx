@@ -1,58 +1,93 @@
 import { Section } from "./components/Section";
+import { Container } from "./components/Container";
 import { Button } from "./components/Button";
+import { FeatureCard } from "./components/FeatureCard";
 import { PricingCard } from "./components/PricingCard";
-import { typography } from "./lib/typography";
 
-export default function Home() {
+function UiBlock() {
+  return (
+    <div className="rounded-xl border border-border bg-surface shadow-soft p-6">
+      <div className="flex items-center justify-between gap-3">
+        <div className="h-10 w-44 rounded-xl border border-border bg-bg" />
+        <div className="h-10 w-36 rounded-xl bg-gold" />
+      </div>
+
+      <div className="mt-5 h-px bg-border" />
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-border bg-bg p-4">
+          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-muted">Gateway</div>
+          <div className="mt-3 h-3 w-28 rounded bg-muted/30" />
+          <div className="mt-2 h-3 w-40 rounded bg-muted/15" />
+          <div className="mt-2 h-3 w-32 rounded bg-muted/15" />
+        </div>
+
+        <div className="rounded-xl border border-border bg-bg p-4">
+          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-muted">Doctor</div>
+          <div className="mt-3 h-3 w-24 rounded bg-muted/30" />
+          <div className="mt-2 h-3 w-44 rounded bg-muted/15" />
+          <div className="mt-2 h-3 w-36 rounded bg-muted/15" />
+        </div>
+
+        <div className="rounded-xl border border-border bg-bg p-4">
+          <div className="text-xs font-semibold tracking-[0.14em] uppercase text-muted">Token Usage</div>
+          <div className="mt-4 grid gap-2">
+            <div className="h-2 w-full rounded bg-muted/15" />
+            <div className="h-2 w-5/6 rounded bg-muted/15" />
+            <div className="h-2 w-2/3 rounded bg-muted/15" />
+            <div className="h-2 w-3/4 rounded bg-muted/15" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Page() {
   return (
     <main>
       {/* HERO */}
-      <section className="section-pad">
-        <div className="container-x">
-          <div className="max-w-[72ch]">
-            <div className="text-[0.875rem] tracking-[0.14em] uppercase text-[var(--text-2)]">CLAWos</div>
-            <h1 className={`mt-4 ${typography.h1}`}>The operating system for human-scale AI infrastructure.</h1>
-            <p className={`mt-6 ${typography.lead}`}>
-              CLAWos transforms OpenClaw into production-grade infrastructure — with guardrails, cost control, and upgradeable intelligence.
-            </p>
+      <section className="py-12 sm:py-16 lg:py-24">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <div className="text-xs font-semibold tracking-[0.16em] uppercase text-muted">CLAWos</div>
+              <h1 className="mt-4 text-[clamp(2.25rem,5vw,4rem)] font-semibold h-tight">
+                The operating system for human-scale AI infrastructure.
+              </h1>
+              <p className="mt-6 text-[1.05rem] sm:text-[1.125rem] text-muted p-relaxed">
+                CLAWos transforms OpenClaw into production-grade infrastructure — with guardrails, cost control, and upgradeable intelligence.
+              </p>
+              <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
+                Built for operators who need control, not chatbots.
+              </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="primary" size="lg" href="/download">
-                Download Free
-              </Button>
-              <Button variant="secondary" size="lg" href="/pricing">
-                Upgrade to Pro — $49/mo
-              </Button>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="primary" size="lg" href="/download">
+                  Install CLAWos (Free)
+                </Button>
+                <Button variant="secondary" size="lg" href="#pro-toolkit">
+                  View Pro Toolkit
+                </Button>
+              </div>
+
+              <div className="mt-3 text-sm text-muted">Free tier available. Upgrade when ready.</div>
             </div>
-            <div className="mt-3 text-[0.875rem] text-[var(--text-2)]">No trial. Upgrade when ready.</div>
 
-            <div className="mt-10 h-px w-full bg-[var(--border)]" />
-
-            <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              <div className="surface p-5">
-                <div className="text-[0.95rem] font-semibold">Guardrails</div>
-                <div className="mt-2 text-[0.925rem] text-[var(--text-2)] leading-[1.55]">Deterministic behavior. Explicit fixes. Clear failure modes.</div>
-              </div>
-              <div className="surface p-5">
-                <div className="text-[0.95rem] font-semibold">Operational surface</div>
-                <div className="mt-2 text-[0.925rem] text-[var(--text-2)] leading-[1.55]">Gateway control, config safety, logs, diagnostics export.</div>
-              </div>
-              <div className="surface p-5">
-                <div className="text-[0.95rem] font-semibold">Upgradeable intelligence</div>
-                <div className="mt-2 text-[0.925rem] text-[var(--text-2)] leading-[1.55]">Layer skills and policies without rewriting your stack.</div>
-              </div>
-            </div>
+            <UiBlock />
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* PROBLEM */}
-      <Section
-        eyebrow="Problem"
-        title="OpenClaw is powerful. It wasn’t built for operators."
-        right={
-          <div className="surface shadow-soft p-6">
-            <ul className="space-y-3 text-[0.95rem] text-[var(--text-2)]">
+      <Section title="OpenClaw is powerful. It wasn’t built for operators.">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <p className="text-[0.975rem] sm:text-[1rem] text-muted p-relaxed max-w-[70ch]">
+            Raw capability is not the same as operational readiness. Operators need predictable behavior, a clear surface, and diagnostics that reduce time-to-fix.
+          </p>
+
+          <div className="rounded-xl border border-border bg-surface shadow-soft p-6">
+            <ul className="space-y-3 text-[0.95rem] text-muted">
               {[
                 "Config drift",
                 "Token burn",
@@ -61,134 +96,157 @@ export default function Home() {
                 "No intelligence layering"
               ].map((b) => (
                 <li key={b} className="flex gap-2">
-                  <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] opacity-70" />
+                  <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-gold/80" />
                   <span className="leading-[1.55]">{b}</span>
                 </li>
               ))}
             </ul>
           </div>
-        }
-      >
-        <p className={typography.body}>
-          Raw capability is not the same as operational readiness. Operators need predictable behavior, clear diagnostics, and a surface that can be run daily.
-        </p>
-      </Section>
-
-      {/* SOLUTION */}
-      <Section eyebrow="Solution" title="CLAWos is the operating layer OpenClaw never had.">
-        <div className="grid gap-4 md:grid-cols-2">
-          {[
-            {
-              title: "Stability",
-              body: "Guardrails that keep changes explicit. Safe defaults. Deterministic workflows."
-            },
-            {
-              title: "Cost Control",
-              body: "Visibility and policy hooks to reduce waste and prevent runaway usage."
-            },
-            {
-              title: "Automation",
-              body: "Repeatable actions with clear boundaries. No silent side effects."
-            },
-            {
-              title: "Expandable Intelligence",
-              body: "Layer skills and cognitive infrastructure without rebuilding your environment."
-            }
-          ].map((c) => (
-            <div key={c.title} className="surface p-6">
-              <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">{c.title}</div>
-              <div className="mt-2 text-[0.95rem] text-[var(--text-2)] leading-[1.6]">{c.body}</div>
-            </div>
-          ))}
         </div>
       </Section>
 
+      {/* SOLUTION */}
+      <Section title="CLAWos is the operating layer OpenClaw never had.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <FeatureCard title="Stability Layer" description="Deterministic workflows, safe defaults, explicit fixes. Reduce drift by design." />
+          <FeatureCard title="Cost Layer" description="Operator controls for budget and usage. Make spend visible. Prevent runaway usage." />
+          <FeatureCard title="Automation Layer" description="Repeatable actions with clear boundaries. No silent side effects." />
+          <FeatureCard
+            title="Intelligence Layer"
+            description="Upgradeable intelligence paths. Powered by SkynetX for drift control and discipline."
+            eyebrow="Powered by SkynetX"
+          />
+        </div>
+      </Section>
+
+      {/* PRO TOOLKIT ANCHOR */}
+      <div id="pro-toolkit" className="scroll-mt-24" />
+
       {/* PRO TOOLKIT */}
-      <Section eyebrow="Pro" title="Pro Toolkit — $49/mo">
-        <div className="grid gap-4 lg:grid-cols-3">
-          {["Stability Layer", "Cost Layer", "Automation Layer"].map((name) => (
-            <div key={name} className="surface p-6">
-              <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">{name}</div>
-              <ul className="mt-4 space-y-2 text-[0.95rem] text-[var(--text-2)]">
-                {(name === "Stability Layer"
-                  ? [
-                      "Setup Wizard + Doctor paradigm",
-                      "Config safety and validation",
-                      "Diagnostics export for support"
-                    ]
-                  : name === "Cost Layer"
-                    ? [
-                        "Usage visibility (structured)",
-                        "Budget governor hooks",
-                        "Operator-first defaults"
-                      ]
-                    : [
-                        "Gateway control surface",
-                        "Repeatable actions with clear outcomes",
-                        "Log capture and operational history"
-                      ]
-                ).map((b) => (
+      <Section title="Pro Toolkit — $49/month" eyebrow="Pro">
+        <div className="grid gap-10">
+          <p className="text-[0.975rem] sm:text-[1rem] text-muted p-relaxed max-w-[72ch]">
+            Pro is where CLAWos becomes infrastructure. Stability, cost control, and upgradeable intelligence — designed for serious operators.
+          </p>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <div className="rounded-xl border border-border bg-surface p-6 shadow-soft">
+              <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">Stability</div>
+              <ul className="mt-4 space-y-2 text-[0.95rem] text-muted">
+                {[
+                  "Setup Wizard + Doctor paradigm",
+                  "Config safety and validation",
+                  "Diagnostics export for support"
+                ].map((b) => (
                   <li key={b} className="flex gap-2">
-                    <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] opacity-70" />
+                    <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-gold/80" />
                     <span className="leading-[1.55]">{b}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
+
+            <div className="rounded-xl border border-gold/60 bg-surface p-6 shadow-soft">
+              <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">Cost</div>
+              <ul className="mt-4 space-y-2 text-[0.95rem] text-muted">
+                {[
+                  "Usage visibility (structured)",
+                  "Budget governor hooks",
+                  "Operator-first defaults"
+                ].map((b) => (
+                  <li key={b} className="flex gap-2">
+                    <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-gold/80" />
+                    <span className="leading-[1.55]">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-border bg-surface p-6 shadow-soft">
+              <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">Automation</div>
+              <ul className="mt-4 space-y-2 text-[0.95rem] text-muted">
+                {[
+                  "Gateway control surface",
+                  "Repeatable actions with clear outcomes",
+                  "Operational log capture"
+                ].map((b) => (
+                  <li key={b} className="flex gap-2">
+                    <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-gold/80" />
+                    <span className="leading-[1.55]">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary" size="lg" href="/upgrade">
+              Activate Pro — $49/month
+            </Button>
+            <Button variant="secondary" size="lg" href="#pricing">
+              View Pricing
+            </Button>
+          </div>
         </div>
       </Section>
 
-      {/* SKILLS + SKYNETX */}
-      <Section eyebrow="Intelligence" title="Expand your intelligence.">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="surface p-6">
-            <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">Base toolkit included</div>
-            <p className="mt-2 text-[0.95rem] text-[var(--text-2)] leading-[1.6]">
-              CLAWos ships with the operational surface: guardrails, diagnostics, and the control plane needed to run OpenClaw consistently.
+      {/* SKILLS */}
+      <Section title="Expand your intelligence." eyebrow="Skills">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div className="max-w-[72ch]">
+            <p className="text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
+              CLAWos includes a core toolkit. Advanced skills are installable as modules. Powered by SkynetX.
             </p>
-            <ul className="mt-4 space-y-2 text-[0.95rem] text-[var(--text-2)]">
-              {["Reliable setup and repair flow", "Structured diagnostics", "A stable surface for daily operations"].map((b) => (
-                <li key={b} className="flex gap-2">
-                  <span aria-hidden className="mt-[0.35rem] inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] opacity-70" />
-                  <span className="leading-[1.55]">{b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="surface p-6">
-            <div className="text-[1.05rem] font-semibold tracking-[-0.01em]">Advanced skills à la carte</div>
-            <p className="mt-2 text-[0.95rem] text-[var(--text-2)] leading-[1.6]">
-              Add focused capabilities when you need them. Keep the core stable. Extend intelligence without expanding chaos.
+            <p className="mt-4 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
+              Skills are installable intelligence modules delivered through SkynetX.
             </p>
-            <div className="mt-4 border-t border-[var(--border)] pt-4">
-              <div className="text-[0.875rem] tracking-[0.14em] uppercase text-[var(--text-2)]">Powered by SkynetX</div>
-              <p className="mt-2 text-[0.95rem] text-[var(--text-2)] leading-[1.6]">
-                SkynetX is the cognitive infrastructure layer that enforces pressure, verbosity discipline, half-life control, and drift prevention.
-              </p>
+            <div className="mt-6">
+              <Button variant="secondary" size="lg" href="/skills">
+                Explore Skills Marketplace
+              </Button>
             </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              "Advanced Routing",
+              "Multi-Agent Presets",
+              "Telemetry Analyzer",
+              "Cost Optimizer",
+              "Memory Control",
+              "Deployment Templates"
+            ].map((name) => (
+              <div key={name} className="rounded-xl border border-border bg-surface p-5 shadow-soft">
+                <div className="text-[1rem] font-semibold tracking-[-0.01em]">{name}</div>
+                <div className="mt-2 text-[0.925rem] text-muted p-relaxed">Installable module. Scoped capability. Operator-first defaults.</div>
+              </div>
+            ))}
           </div>
         </div>
       </Section>
 
       {/* PRICING */}
-      <Section eyebrow="Pricing" title="Pricing">
-        <div className="grid gap-4 lg:grid-cols-4">
+      <Section title="Pricing" className="scroll-mt-24">
+        <div className="mb-6 text-[0.975rem] sm:text-[1rem] text-muted p-relaxed">
+          Start free. Upgrade when you need operational leverage.
+        </div>
+
+        <div id="pricing" className="grid gap-4 lg:grid-cols-4">
           <PricingCard
             name="Free"
             price="$0"
-            description="Run the core surface offline."
-            bullets={["Setup Wizard", "Config safety", "Doctor checks", "Gateway control"]}
+            description="Baseline operational surface."
+            bullets={["Setup Wizard", "Config safety", "Doctor checks", "Gateway control", "Local-only baseline"]}
             ctaLabel="Download"
             ctaHref="/download"
           />
           <PricingCard
             name="Pro"
             price="$49/mo"
-            description="Operational leverage."
-            bullets={["Diagnostics export", "Cost control layer", "Upgradeable intelligence hooks"]}
-            ctaLabel="Upgrade to Pro"
-            ctaHref="/pricing"
+            description="Toolkit + operator controls."
+            bullets={["Pro Toolkit bundle", "Diagnostics export", "Upgradeable intelligence hooks", "Priority support", "Skills marketplace access"]}
+            ctaLabel="Activate Pro"
+            ctaHref="/upgrade"
             highlight
           />
           <PricingCard
@@ -203,44 +261,43 @@ export default function Home() {
             name="Enterprise"
             price="Contact"
             description="Policy and support."
-            bullets={["Custom deployment constraints", "Support SLAs", "Governance controls"]}
+            bullets={["Deployment constraints", "Support SLAs", "Governance controls"]}
             ctaLabel="Talk to us"
             ctaHref="/contact"
           />
         </div>
       </Section>
 
-      {/* MOVEMENT */}
-      <Section eyebrow="CLAW for Life" title="AI infrastructure is becoming the new competitive landscape.">
-        <div className="max-w-[72ch]">
-          <p className={typography.body}>Humans need leverage. Control your infrastructure. Reduce drift. Expand intelligently.</p>
-          <p className={typography.body + " mt-4"}>CLAW for Life.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button variant="primary" size="lg" href="/download">
-              Download Free
-            </Button>
-            <Button variant="secondary" size="lg" href="/pricing">
-              Upgrade to Pro — $49/mo
-            </Button>
+      {/* MOVEMENT (minimal, text-only) */}
+      <section className="py-12 sm:py-16 lg:py-24 bg-black">
+        <Container>
+          <div className="mx-auto max-w-[70ch] text-center">
+            <h2 className="text-[clamp(1.5rem,2.4vw,2.25rem)] font-semibold h-tight">
+              AI infrastructure is becoming the competitive layer of the next decade.
+            </h2>
+            <p className="mt-6 text-[1.05rem] text-muted p-relaxed">Humans need leverage.</p>
+            <p className="mt-3 text-sm text-muted">CLAW for Life.</p>
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      <footer className="border-t border-[var(--border)] py-10">
-        <div className="container-x flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-[0.95rem] text-[var(--text-2)]">© {new Date().getFullYear()} CLAW for Life</div>
-          <div className="flex gap-4 text-[0.95rem] text-[var(--text-2)]">
-            <a className="hover:text-[var(--text)]" href="/download">
-              Download
-            </a>
-            <a className="hover:text-[var(--text)]" href="/pricing">
-              Pricing
-            </a>
-            <a className="hover:text-[var(--text)]" href="/support">
-              Support
-            </a>
+      <footer className="border-t border-border py-10">
+        <Container>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-sm text-muted">© {new Date().getFullYear()} CLAW for Life</div>
+            <div className="flex gap-4 text-sm text-muted">
+              <a className="hover:text-text" href="/download">
+                Download
+              </a>
+              <a className="hover:text-text" href="/skills">
+                Skills
+              </a>
+              <a className="hover:text-text" href="/support">
+                Support
+              </a>
+            </div>
           </div>
-        </div>
+        </Container>
       </footer>
     </main>
   );
